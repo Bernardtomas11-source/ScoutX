@@ -1,0 +1,4189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScoutX — Find the next generation.</title>
+
+<style>
+:root{
+    --bg:#07090d;
+    --bg2:#0c1017;
+    --card:rgba(17,22,31,.82);
+    --card-solid:#11161f;
+    --border:rgba(255,255,255,.09);
+    --text:#f5f7fb;
+    --muted:#8e98a8;
+    --accent:#8cff3d;
+    --accent2:#5edbff;
+    --danger:#ff5d6c;
+    --warning:#ffca5c;
+    --shadow:0 20px 60px rgba(0,0,0,.35);
+    --radius:22px;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    background:
+        radial-gradient(circle at 20% 0%,rgba(140,255,61,.07),transparent 30%),
+        radial-gradient(circle at 90% 10%,rgba(94,219,255,.06),transparent 30%),
+        var(--bg);
+    color:var(--text);
+    font-family:Inter,Arial,Helvetica,sans-serif;
+    min-height:100vh;
+}
+
+button,
+input,
+select,
+textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* NAVBAR */
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:100;
+    height:76px;
+    padding:0 34px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+    background:rgba(7,9,13,.86);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    font-weight:900;
+    font-size:22px;
+    letter-spacing:-.7px;
+}
+
+.brand-mark{
+    width:37px;
+    height:37px;
+    border-radius:11px;
+    display:grid;
+    place-items:center;
+    background:var(--accent);
+    color:#050805;
+    font-weight:1000;
+}
+
+.nav-links{
+    display:flex;
+    gap:5px;
+    align-items:center;
+}
+
+.nav-btn{
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    padding:10px 14px;
+    border-radius:12px;
+}
+
+.nav-btn:hover,
+.nav-btn.active{
+    color:var(--text);
+    background:rgba(255,255,255,.06);
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.icon-btn{
+    width:42px;
+    height:42px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.035);
+    color:var(--text);
+    border-radius:13px;
+}
+
+.login-btn{
+    border:0;
+    background:var(--accent);
+    color:#071006;
+    font-weight:900;
+    padding:11px 17px;
+    border-radius:13px;
+}
+
+/* GLOBAL */
+
+main{
+    width:min(1250px,calc(100% - 36px));
+    margin:auto;
+}
+
+.view{
+    padding:42px 0 80px;
+}
+
+.section{
+    margin-top:55px;
+}
+
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.section-head h2{
+    margin:0;
+    font-size:30px;
+    letter-spacing:-1px;
+}
+
+.section-head p{
+    margin:7px 0 0;
+    color:var(--muted);
+}
+
+.btn{
+    border:1px solid var(--border);
+    color:var(--text);
+    background:rgba(255,255,255,.045);
+    border-radius:14px;
+    padding:13px 18px;
+    font-weight:800;
+}
+
+.btn:hover{
+    background:rgba(255,255,255,.08);
+}
+
+.btn.primary{
+    background:var(--accent);
+    color:#071006;
+    border-color:transparent;
+}
+
+.btn.secondary{
+    background:transparent;
+}
+
+.btn.danger{
+    background:var(--danger);
+    color:white;
+    border:0;
+}
+
+/* HERO */
+
+.hero{
+    min-height:520px;
+    margin-top:28px;
+    padding:55px;
+    border:1px solid var(--border);
+    border-radius:32px;
+    overflow:hidden;
+    position:relative;
+    background:
+        radial-gradient(circle at 90% 15%,rgba(94,219,255,.13),transparent 25%),
+        radial-gradient(circle at 10% 90%,rgba(140,255,61,.12),transparent 30%),
+        linear-gradient(135deg,#101720,#080b10);
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:40px;
+    align-items:center;
+    box-shadow:var(--shadow);
+}
+
+.hero:after{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    right:-100px;
+    bottom:-140px;
+    background:var(--accent);
+    opacity:.08;
+    filter:blur(70px);
+    border-radius:50%;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:var(--accent);
+    font-weight:900;
+    text-transform:uppercase;
+    font-size:12px;
+    letter-spacing:1.5px;
+}
+
+.hero h1{
+    font-size:clamp(48px,7vw,86px);
+    line-height:.94;
+    letter-spacing:-5px;
+    margin:17px 0 24px;
+    max-width:780px;
+}
+
+.hero h1 span{
+    color:var(--accent);
+}
+
+.hero p{
+    color:var(--muted);
+    max-width:620px;
+    font-size:18px;
+    line-height:1.7;
+}
+
+.hero-actions{
+    display:flex;
+    gap:12px;
+    margin-top:28px;
+    flex-wrap:wrap;
+}
+
+.scout-panel{
+    display:grid;
+    gap:12px;
+    position:relative;
+    z-index:2;
+}
+
+.scout-card{
+    padding:18px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.045);
+    border-radius:18px;
+    backdrop-filter:blur(15px);
+}
+
+.scout-card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.scout-avatar{
+    width:44px;
+    height:44px;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#071006;
+    display:grid;
+    place-items:center;
+    font-weight:1000;
+}
+
+.scout-rating{
+    font-size:13px;
+    color:var(--accent);
+    font-weight:900;
+}
+
+.scout-card h3{
+    margin:14px 0 5px;
+}
+
+.scout-card p{
+    margin:0;
+    font-size:13px;
+}
+
+/* SPORTS */
+
+.sports-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+}
+
+.sport-card{
+    padding:25px;
+    border:1px solid var(--border);
+    background:var(--card);
+    border-radius:20px;
+    transition:.2s;
+}
+
+.sport-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(140,255,61,.3);
+}
+
+.sport-icon{
+    font-size:34px;
+}
+
+.sport-card h3{
+    margin:17px 0 7px;
+}
+
+.sport-card p{
+    margin:0;
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* SEARCH */
+
+.search-box{
+    display:flex;
+    gap:12px;
+    margin-bottom:15px;
+}
+
+.search-box input{
+    flex:1;
+}
+
+.input,
+select,
+textarea{
+    width:100%;
+    background:#0c1118;
+    color:var(--text);
+    border:1px solid var(--border);
+    outline:none;
+    border-radius:14px;
+    padding:14px 15px;
+}
+
+.input:focus,
+select:focus,
+textarea:focus{
+    border-color:rgba(140,255,61,.5);
+}
+
+textarea{
+    resize:vertical;
+    min-height:120px;
+}
+
+.filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:25px;
+}
+
+.filter{
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.035);
+    color:var(--muted);
+    border-radius:999px;
+    padding:9px 14px;
+}
+
+.filter.active,
+.filter:hover{
+    color:#071006;
+    background:var(--accent);
+    border-color:var(--accent);
+}
+
+/* PLAYERS */
+
+.players-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+}
+
+.player-card{
+    border:1px solid var(--border);
+    background:var(--card);
+    border-radius:22px;
+    padding:20px;
+    cursor:pointer;
+    transition:.2s;
+    overflow:hidden;
+}
+
+.player-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(140,255,61,.3);
+}
+
+.player-top{
+    display:flex;
+    gap:14px;
+    align-items:center;
+}
+
+.avatar{
+    width:54px;
+    height:54px;
+    flex:none;
+    border-radius:17px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#18222e,#10161f);
+    border:1px solid var(--border);
+    font-weight:900;
+}
+
+.player-name{
+    font-size:18px;
+    font-weight:900;
+}
+
+.player-position{
+    color:var(--accent);
+    font-size:13px;
+    margin-top:4px;
+}
+
+.player-description{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.55;
+    margin:16px 0;
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+}
+
+.tag{
+    font-size:11px;
+    color:#bdc5d1;
+    background:rgba(255,255,255,.05);
+    border:1px solid var(--border);
+    padding:6px 8px;
+    border-radius:8px;
+}
+
+.demo-badge{
+    font-size:10px;
+    color:var(--warning);
+    border:1px solid rgba(255,202,92,.25);
+    padding:4px 7px;
+    border-radius:7px;
+}
+
+/* PROFILE */
+
+.profile-shell{
+    border:1px solid var(--border);
+    background:var(--card);
+    border-radius:28px;
+    overflow:hidden;
+}
+
+.profile-cover{
+    min-height:190px;
+    padding:28px;
+    background:
+        radial-gradient(circle at 80% 20%,rgba(94,219,255,.14),transparent 30%),
+        linear-gradient(135deg,#111b25,#0b0e14);
+}
+
+.back-btn{
+    border:0;
+    background:rgba(0,0,0,.3);
+    color:white;
+    padding:9px 13px;
+    border-radius:11px;
+}
+
+.profile-main{
+    padding:0 32px 35px;
+}
+
+.profile-head{
+    display:flex;
+    align-items:end;
+    gap:20px;
+    margin-top:-42px;
+    position:relative;
+}
+
+.profile-avatar{
+    width:92px;
+    height:92px;
+    border-radius:27px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#071006;
+    font-size:28px;
+    font-weight:1000;
+    border:6px solid #11161f;
+}
+
+.profile-title h1{
+    margin:0;
+    font-size:34px;
+}
+
+.profile-title p{
+    margin:6px 0;
+    color:var(--muted);
+}
+
+.profile-grid{
+    display:grid;
+    grid-template-columns:1.3fr .7fr;
+    gap:18px;
+    margin-top:28px;
+}
+
+.panel{
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.025);
+    border-radius:19px;
+    padding:21px;
+}
+
+.panel h3{
+    margin-top:0;
+}
+
+.stat-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.stat{
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.025);
+    border-radius:15px;
+    padding:15px;
+}
+
+.stat strong{
+    display:block;
+    font-size:25px;
+}
+
+.stat span{
+    color:var(--muted);
+    font-size:12px;
+}
+
+video{
+    width:100%;
+    max-height:580px;
+    border-radius:17px;
+    background:#000;
+}
+
+/* FORMS */
+
+.form-shell{
+    max-width:900px;
+    margin:auto;
+}
+
+.form-card{
+    border:1px solid var(--border);
+    background:var(--card);
+    border-radius:25px;
+    padding:28px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.field.full{
+    grid-column:1/-1;
+}
+
+.field label{
+    font-size:12px;
+    color:var(--muted);
+    font-weight:700;
+}
+
+.form-actions{
+    margin-top:22px;
+    display:flex;
+    gap:10px;
+}
+
+/* DASHBOARD */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+}
+
+.dashboard-stat{
+    border:1px solid var(--border);
+    background:var(--card);
+    border-radius:20px;
+    padding:22px;
+}
+
+.dashboard-stat strong{
+    font-size:31px;
+    display:block;
+}
+
+.dashboard-stat span{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.dashboard-layout{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-top:20px;
+}
+
+/* AUTH */
+
+.modal-wrap{
+    position:fixed;
+    inset:0;
+    z-index:500;
+    display:grid;
+    place-items:center;
+    padding:20px;
+    background:rgba(0,0,0,.72);
+    backdrop-filter:blur(12px);
+}
+
+.modal{
+    width:min(500px,100%);
+    border:1px solid var(--border);
+    background:#10151d;
+    border-radius:25px;
+    padding:26px;
+    box-shadow:var(--shadow);
+}
+
+.modal-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.close-btn{
+    width:38px;
+    height:38px;
+    border:1px solid var(--border);
+    background:transparent;
+    color:white;
+    border-radius:11px;
+}
+
+.auth-tabs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    margin:20px 0;
+    background:#080b10;
+    padding:4px;
+    border-radius:13px;
+}
+
+.auth-tab{
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    padding:10px;
+    border-radius:10px;
+}
+
+.auth-tab.active{
+    background:#171e27;
+    color:white;
+}
+
+.role-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin:12px 0;
+}
+
+.role{
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:rgba(255,255,255,.03);
+    color:white;
+}
+
+.role.active{
+    border-color:var(--accent);
+    background:rgba(140,255,61,.07);
+}
+
+/* TOAST */
+
+#toastWrap{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:1000;
+    display:grid;
+    gap:9px;
+}
+
+.toast{
+    padding:13px 17px;
+    border:1px solid var(--border);
+    background:#151b24;
+    border-radius:13px;
+    box-shadow:var(--shadow);
+}
+
+/* EMPTY */
+
+.empty{
+    padding:45px;
+    text-align:center;
+    border:1px dashed var(--border);
+    border-radius:20px;
+    color:var(--muted);
+}
+
+/* FOOTER */
+
+footer{
+    border-top:1px solid var(--border);
+    margin-top:40px;
+    padding:35px 18px;
+    color:var(--muted);
+    text-align:center;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+    .hero{
+        grid-template-columns:1fr;
+    }
+
+    .players-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .sports-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .profile-grid{
+        grid-template-columns:1fr;
+    }
+
+    .dashboard-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .dashboard-layout{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:720px){
+    .navbar{
+        padding:0 15px;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    main{
+        width:min(100% - 22px,1250px);
+    }
+
+    .hero{
+        padding:30px 22px;
+        border-radius:24px;
+    }
+
+    .hero h1{
+        font-size:50px;
+        letter-spacing:-3px;
+    }
+
+    .players-grid,
+    .sports-grid,
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .dashboard-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .profile-main{
+        padding:0 18px 25px;
+    }
+
+    .profile-head{
+        align-items:start;
+        flex-direction:column;
+    }
+
+    .stat-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .search-box{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="brand"
+         onclick="showHome()"
+         style="cursor:pointer">
+
+        <div class="brand-mark">X</div>
+
+        <span>ScoutX</span>
+
+    </div>
+
+    <nav class="nav-links">
+
+        <button
+            class="nav-btn active"
+            id="nav-home"
+            onclick="showHome()">
+            Home
+        </button>
+
+        <button
+            class="nav-btn"
+            id="nav-discover"
+            onclick="showDiscover()">
+            Discover
+        </button>
+
+        <button
+            class="nav-btn"
+            id="nav-upload"
+            onclick="showUpload()">
+            For Players
+        </button>
+
+        <button
+            class="nav-btn"
+            id="nav-dashboard"
+            onclick="showDashboard()">
+            Dashboard
+        </button>
+
+    </nav>
+
+    <div class="nav-right">
+
+        <button
+            class="icon-btn"
+            onclick="showNotifications()"
+            title="Notifications">
+            🔔
+        </button>
+
+        <button
+            class="login-btn"
+            id="authButton"
+            onclick="openAuth()">
+            Log in
+        </button>
+
+    </div>
+
+</header>
+
+
+<main>
+
+<!-- =====================================================
+HOME
+===================================================== -->
+
+<section id="homeView" class="view">
+
+    <div class="hero">
+
+        <div>
+
+            <div class="eyebrow">
+                ● ScoutX
+            </div>
+
+            <h1>
+                Find the
+                <span>next generation.</span>
+            </h1>
+
+            <p>
+                ScoutX connects talented athletes with scouts,
+                clubs and opportunities. Upload your game,
+                get discovered and take the next step.
+            </p>
+
+            <div class="hero-actions">
+
+                <button
+                    class="btn primary"
+                    onclick="showDiscover()">
+                    Explore players →
+                </button>
+
+                <button
+                    class="btn secondary"
+                    onclick="showUpload()">
+                    Create profile
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="scout-panel">
+
+            <div class="scout-card">
+
+                <div class="scout-card-top">
+
+                    <div class="scout-avatar">
+                        FC
+                    </div>
+
+                    <div class="scout-rating">
+                        VERIFIED
+                    </div>
+
+                </div>
+
+                <h3>Professional scouting</h3>
+
+                <p>
+                    Scouts can discover players,
+                    watch highlights and save prospects.
+                </p>
+
+            </div>
+
+
+            <div class="scout-card">
+
+                <div class="scout-card-top">
+
+                    <div class="scout-avatar">
+                        🏑
+                    </div>
+
+                    <div class="scout-rating">
+                        NEW
+                    </div>
+
+                </div>
+
+                <h3>Real players. Real opportunities.</h3>
+
+                <p>
+                    Build your player profile and put
+                    your game in front of the right people.
+                </p>
+
+            </div>
+
+
+            <div class="scout-card">
+
+                <div class="scout-card-top">
+
+                    <div class="scout-avatar">
+                        X
+                    </div>
+
+                    <div class="scout-rating">
+                        SCOUTX
+                    </div>
+
+                </div>
+
+                <h3>One platform</h3>
+
+                <p>
+                    Athletes, scouts and clubs
+                    connected in one place.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <div class="section-head">
+
+            <div>
+
+                <h2>Sports</h2>
+
+                <p>
+                    Discover talent across multiple sports.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="sports-grid">
+
+            <div
+                class="sport-card"
+                onclick="showDiscover('Florbal')">
+
+                <div class="sport-icon">🏑</div>
+
+                <h3>Florbal</h3>
+
+                <p>
+                    Discover floorball talent.
+                </p>
+
+            </div>
+
+
+            <div
+                class="sport-card"
+                onclick="showDiscover('Hokej')">
+
+                <div class="sport-icon">🏒</div>
+
+                <h3>Hokej</h3>
+
+                <p>
+                    Find the next hockey generation.
+                </p>
+
+            </div>
+
+
+            <div
+                class="sport-card"
+                onclick="showDiscover('Fotbal')">
+
+                <div class="sport-icon">⚽</div>
+
+                <h3>Fotbal</h3>
+
+                <p>
+                    Explore football players.
+                </p>
+
+            </div>
+
+
+            <div
+                class="sport-card"
+                onclick="showDiscover('Basketbal')">
+
+                <div class="sport-icon">🏀</div>
+
+                <h3>Basketbal</h3>
+
+                <p>
+                    Find basketball talent.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <div class="section-head">
+
+            <div>
+
+                <h2>Players</h2>
+
+                <p>
+                    Players currently visible on ScoutX.
+                </p>
+
+            </div>
+
+            <button
+                class="btn"
+                onclick="showDiscover()">
+                Discover all →
+            </button>
+
+        </div>
+
+        <div
+            id="homePlayers"
+            class="players-grid">
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <div class="panel">
+
+            <div class="eyebrow">
+                BUILT FOR SPORTS
+            </div>
+
+            <h2>
+                From highlight video
+                to opportunity.
+            </h2>
+
+            <p style="color:var(--muted);line-height:1.7">
+                ScoutX is designed to make talent discovery
+                faster, simpler and more accessible.
+                Players show their game. Scouts find talent.
+                Clubs discover future players.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+DISCOVER
+===================================================== -->
+
+<section
+    id="discoverView"
+    class="view hidden">
+
+    <div class="section-head">
+
+        <div>
+
+            <div class="eyebrow">
+                DISCOVER
+            </div>
+
+            <h2>
+                Find players
+            </h2>
+
+            <p>
+                Search athletes by sport, position,
+                club or location.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="search-box">
+
+        <input
+            id="playerSearch"
+            class="input"
+            placeholder="Search players, clubs, cities..."
+            oninput="filterPlayers()">
+
+    </div>
+
+
+    <div
+        id="sportFilters"
+        class="filters">
+
+        <button
+            class="filter active"
+            onclick="setSportFilter('')">
+            All
+        </button>
+
+        <button
+            class="filter"
+            onclick="setSportFilter('Florbal')">
+            🏑 Florbal
+        </button>
+
+        <button
+            class="filter"
+            onclick="setSportFilter('Hokej')">
+            🏒 Hokej
+        </button>
+
+        <button
+            class="filter"
+            onclick="setSportFilter('Fotbal')">
+            ⚽ Fotbal
+        </button>
+
+        <button
+            class="filter"
+            onclick="setSportFilter('Basketbal')">
+            🏀 Basketbal
+        </button>
+
+    </div>
+
+
+    <div
+        id="positionFilters"
+        class="filters">
+    </div>
+
+
+    <div
+        id="discoverPlayers"
+        class="players-grid">
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+PROFILE
+===================================================== -->
+
+<section
+    id="profileView"
+    class="view hidden">
+
+    <div id="profileContent"></div>
+
+</section>
+
+
+<!-- =====================================================
+UPLOAD
+===================================================== -->
+
+<section
+    id="uploadView"
+    class="view hidden">
+
+    <div class="form-shell">
+
+        <div class="section-head">
+
+            <div>
+
+                <div class="eyebrow">
+                    FOR PLAYERS
+                </div>
+
+                <h2>
+                    Create your player profile
+                </h2>
+
+                <p>
+                    Show scouts what you can do.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="uploadLoginMessage"
+            class="panel hidden">
+
+            <h3>Log in as a player</h3>
+
+            <p style="color:var(--muted)">
+                You need a player account to create
+                a ScoutX player profile.
+            </p>
+
+            <button
+                class="btn primary"
+                onclick="openAuth('register')">
+                Create player account
+            </button>
+
+        </div>
+
+
+        <form
+            id="playerForm"
+            class="form-card"
+            onsubmit="uploadPlayer(event)">
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label>Full name</label>
+
+                    <input
+                        id="playerName"
+                        class="input"
+                        required>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Sport</label>
+
+                    <select
+                        id="playerSport"
+                        onchange="updatePositions()"
+                        required>
+
+                        <option value="Florbal">
+                            🏑 Florbal
+                        </option>
+
+                        <option value="Hokej">
+                            🏒 Hokej
+                        </option>
+
+                        <option value="Fotbal">
+                            ⚽ Fotbal
+                        </option>
+
+                        <option value="Basketbal">
+                            🏀 Basketbal
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Position</label>
+
+                    <select
+                        id="playerPosition"
+                        required>
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Age</label>
+
+                    <input
+                        id="playerAge"
+                        class="input"
+                        type="number"
+                        min="5"
+                        max="80">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Club</label>
+
+                    <input
+                        id="playerClub"
+                        class="input"
+                        placeholder="Your current club">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Height</label>
+
+                    <input
+                        id="playerHeight"
+                        class="input"
+                        placeholder="e.g. 178 cm">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Country</label>
+
+                    <input
+                        id="playerCountry"
+                        class="input"
+                        placeholder="e.g. Czechia">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>City</label>
+
+                    <input
+                        id="playerCity"
+                        class="input"
+                        placeholder="e.g. Prague">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Dominant side</label>
+
+                    <select id="playerDominantSide">
+
+                        <option value="">
+                            Select
+                        </option>
+
+                        <option value="Right">
+                            Right
+                        </option>
+
+                        <option value="Left">
+                            Left
+                        </option>
+
+                        <option value="Both">
+                            Both
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Jersey number</label>
+
+                    <input
+                        id="playerJersey"
+                        class="input"
+                        placeholder="e.g. 17">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Level</label>
+
+                    <input
+                        id="playerLevel"
+                        class="input"
+                        placeholder="Youth / Academy / U18...">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Experience</label>
+
+                    <input
+                        id="playerExperience"
+                        class="input"
+                        placeholder="e.g. 7 years">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Games</label>
+
+                    <input
+                        id="playerGames"
+                        class="input"
+                        type="number"
+                        min="0"
+                        value="0">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Goals</label>
+
+                    <input
+                        id="playerGoals"
+                        class="input"
+                        type="number"
+                        min="0"
+                        value="0">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Assists</label>
+
+                    <input
+                        id="playerAssists"
+                        class="input"
+                        type="number"
+                        min="0"
+                        value="0">
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label>
+                        About you
+                    </label>
+
+                    <textarea
+                        id="playerDescription"
+                        placeholder="Tell scouts about your game...">
+                    </textarea>
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label>
+                        Main highlight video
+                    </label>
+
+                    <input
+                        id="playerVideo"
+                        class="input"
+                        type="file"
+                        accept="video/*"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button
+                    type="submit"
+                    class="btn primary">
+                    Publish profile →
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+DASHBOARD
+===================================================== -->
+
+<section
+    id="dashboardView"
+    class="view hidden">
+
+    <div
+        id="dashboardContent">
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+MESSAGES
+===================================================== -->
+
+<section
+    id="messagesView"
+    class="view hidden">
+
+    <div class="section-head">
+
+        <div>
+
+            <div class="eyebrow">
+                MESSAGES
+            </div>
+
+            <h2>
+                Messages
+            </h2>
+
+            <p>
+                Communication between players,
+                scouts and clubs.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="messagesContent"
+        class="panel">
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+NOTIFICATIONS
+===================================================== -->
+
+<section
+    id="notificationsView"
+    class="view hidden">
+
+    <div class="section-head">
+
+        <div>
+
+            <div class="eyebrow">
+                NOTIFICATIONS
+            </div>
+
+            <h2>
+                Notifications
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="notificationsContent"
+        class="panel">
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+    <strong>ScoutX</strong>
+    <div style="margin-top:8px">
+        Find the next generation.
+    </div>
+</footer>
+
+
+<!-- =====================================================
+AUTH MODAL
+===================================================== -->
+
+<div
+    id="authModal"
+    class="modal-wrap hidden">
+
+    <div class="modal">
+
+        <div class="modal-head">
+
+            <div>
+
+                <div class="eyebrow">
+                    SCOUTX
+                </div>
+
+                <h2 id="authTitle">
+                    Welcome back
+                </h2>
+
+            </div>
+
+            <button
+                class="close-btn"
+                onclick="closeAuth()">
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="auth-tabs">
+
+            <button
+                id="loginTab"
+                class="auth-tab active"
+                onclick="setAuthMode('login')">
+                Log in
+            </button>
+
+            <button
+                id="registerTab"
+                class="auth-tab"
+                onclick="setAuthMode('register')">
+                Register
+            </button>
+
+        </div>
+
+
+        <div
+            id="registerFields"
+            class="hidden">
+
+            <div class="field">
+
+                <label>Name</label>
+
+                <input
+                    id="authName"
+                    class="input"
+                    placeholder="Your name">
+
+            </div>
+
+
+            <div style="height:12px"></div>
+
+            <label
+                style="font-size:12px;color:var(--muted)">
+                Account type
+            </label>
+
+
+            <div class="role-grid">
+
+                <button
+                    type="button"
+                    id="rolePlayer"
+                    class="role active"
+                    onclick="selectRole('player')">
+                    🏃 Player
+                </button>
+
+                <button
+                    type="button"
+                    id="roleScout"
+                    class="role"
+                    onclick="selectRole('scout')">
+                    🔎 Scout
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="field">
+
+            <label>Email</label>
+
+            <input
+                id="authEmail"
+                class="input"
+                type="email"
+                placeholder="you@example.com">
+
+        </div>
+
+
+        <div style="height:12px"></div>
+
+
+        <div class="field">
+
+            <label>Password</label>
+
+            <input
+                id="authPassword"
+                class="input"
+                type="password"
+                placeholder="Password">
+
+        </div>
+
+
+        <div style="height:18px"></div>
+
+
+        <button
+            id="authSubmit"
+            class="btn primary"
+            style="width:100%"
+            onclick="submitAuth()">
+            Log in
+        </button>
+
+    </div>
+
+</div>
+
+
+<div id="toastWrap"></div>
+
+
+<script>
+
+let currentUser = null;
+let players = [];
+let currentSportFilter = "";
+let currentPositionFilter = "";
+let authMode = "login";
+let selectedRole = "player";
+
+
+const sports = {
+
+    Florbal:"🏑",
+    Hokej:"🏒",
+    Fotbal:"⚽",
+    Basketbal:"🏀"
+
+};
+
+
+const positions = {
+
+    Florbal:[
+        "Brankář",
+        "Levý obránce",
+        "Pravý obránce",
+        "Center",
+        "Levý útočník",
+        "Pravý útočník"
+    ],
+
+    Hokej:[
+        "Brankář",
+        "Levý obránce",
+        "Pravý obránce",
+        "Center",
+        "Levý útočník",
+        "Pravý útočník"
+    ],
+
+    Fotbal:[
+        "Brankář",
+        "Levý obránce",
+        "Pravý obránce",
+        "Stoper",
+        "Defenzivní záložník",
+        "Střední záložník",
+        "Ofenzivní záložník",
+        "Levý křídelník",
+        "Pravý křídelník",
+        "Útočník"
+    ],
+
+    Basketbal:[
+        "Point Guard",
+        "Shooting Guard",
+        "Small Forward",
+        "Power Forward",
+        "Center"
+    ]
+
+};
+
+
+const demoPlayers = [
+
+    {
+        id:"demo-1",
+        name:"Jakub Novák",
+        sport:"Florbal",
+        position:"Center",
+        age:16,
+        country:"Czechia",
+        city:"Prague",
+        club:"SC Future",
+        height:"178 cm",
+        dominant_side:"Right",
+        level:"Youth",
+        games:28,
+        goals:31,
+        assists:44,
+        views:1240,
+        description:"Creative center with strong passing and attacking instincts.",
+        demo:true
+    },
+
+    {
+        id:"demo-2",
+        name:"Adam Král",
+        sport:"Hokej",
+        position:"Center",
+        age:17,
+        country:"Czechia",
+        city:"Kladno",
+        club:"Kladno Hockey",
+        height:"181 cm",
+        dominant_side:"Left",
+        level:"Youth",
+        games:34,
+        goals:27,
+        assists:38,
+        views:940,
+        description:"Two-way center with good vision and strong puck control.",
+        demo:true
+    },
+
+    {
+        id:"demo-3",
+        name:"Martin Kovář",
+        sport:"Fotbal",
+        position:"Útočník",
+        age:18,
+        country:"Czechia",
+        city:"Brno",
+        club:"Brno Academy",
+        height:"183 cm",
+        dominant_side:"Right",
+        level:"Academy",
+        games:25,
+        goals:22,
+        assists:11,
+        views:1780,
+        description:"Fast attacking player with strong finishing.",
+        demo:true
+    },
+
+    {
+        id:"demo-4",
+        name:"Filip Svoboda",
+        sport:"Basketbal",
+        position:"Point Guard",
+        age:17,
+        country:"Czechia",
+        city:"Prague",
+        club:"Prague Basketball",
+        height:"187 cm",
+        dominant_side:"Right",
+        level:"U18",
+        games:30,
+        goals:0,
+        assists:176,
+        views:1320,
+        description:"Playmaker with excellent court vision and passing.",
+        demo:true
+    },
+
+    {
+        id:"demo-5",
+        name:"Matěj Dvořák",
+        sport:"Florbal",
+        position:"Pravý útočník",
+        age:15,
+        country:"Czechia",
+        city:"Ostrava",
+        club:"Ostrava Floorball",
+        height:"174 cm",
+        dominant_side:"Right",
+        level:"Youth",
+        games:21,
+        goals:29,
+        assists:19,
+        views:870,
+        description:"Aggressive attacker with a dangerous shot.",
+        demo:true
+    },
+
+    {
+        id:"demo-6",
+        name:"Tomáš Veselý",
+        sport:"Hokej",
+        position:"Brankář",
+        age:16,
+        country:"Czechia",
+        city:"Liberec",
+        club:"Liberec Academy",
+        height:"185 cm",
+        dominant_side:"Right",
+        level:"Youth",
+        games:26,
+        goals:0,
+        assists:0,
+        views:710,
+        description:"Young goalkeeper with quick reactions.",
+        demo:true
+    },
+
+    {
+        id:"demo-7",
+        name:"Daniel Marek",
+        sport:"Fotbal",
+        position:"Střední záložník",
+        age:17,
+        country:"Czechia",
+        city:"Plzeň",
+        club:"West Academy",
+        height:"179 cm",
+        dominant_side:"Left",
+        level:"Academy",
+        games:29,
+        goals:8,
+        assists:17,
+        views:1110,
+        description:"Technical midfielder with high game intelligence.",
+        demo:true
+    },
+
+    {
+        id:"demo-8",
+        name:"Ondřej Jelínek",
+        sport:"Basketbal",
+        position:"Shooting Guard",
+        age:18,
+        country:"Czechia",
+        city:"Olomouc",
+        club:"Olomouc Basketball",
+        height:"193 cm",
+        dominant_side:"Right",
+        level:"U19",
+        games:27,
+        goals:0,
+        assists:94,
+        views:990,
+        description:"Scoring guard with range and athleticism.",
+        demo:true
+    }
+
+];
+
+
+function escapeHtml(value){
+
+    if(value === null || value === undefined)
+        return "";
+
+    return String(value)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+
+}
+
+
+function initials(name){
+
+    return String(name || "Player")
+        .split(" ")
+        .filter(Boolean)
+        .slice(0,2)
+        .map(x => x[0])
+        .join("")
+        .toUpperCase();
+
+}
+
+
+function toast(message){
+
+    const wrap =
+        document.getElementById("toastWrap");
+
+    const el =
+        document.createElement("div");
+
+    el.className = "toast";
+
+    el.textContent = message;
+
+    wrap.appendChild(el);
+
+    setTimeout(() => {
+        el.remove();
+    },3500);
+
+}
+
+
+function setActiveNav(id){
+
+    document.querySelectorAll(".nav-btn")
+        .forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+    const target =
+        document.getElementById(id);
+
+    if(target)
+        target.classList.add("active");
+
+}
+
+
+function hideAllViews(){
+
+    document.querySelectorAll(".view")
+        .forEach(view => {
+            view.classList.add("hidden");
+        });
+
+}
+
+
+function showView(id){
+
+    hideAllViews();
+
+    const view =
+        document.getElementById(id);
+
+    if(view)
+        view.classList.remove("hidden");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+async function api(url,options={}){
+
+    const response =
+        await fetch(url,{
+            credentials:"include",
+            ...options
+        });
+
+    let data = {};
+
+    try{
+        data = await response.json();
+    }catch{
+        data = {};
+    }
+
+    if(!response.ok){
+
+        throw new Error(
+            data.detail ||
+            "Something went wrong."
+        );
+
+    }
+
+    return data;
+
+}
+
+
+async function loadMe(){
+
+    try{
+
+        currentUser =
+            await api("/api/me");
+
+    }catch{
+
+        currentUser = null;
+
+    }
+
+    updateAuthButton();
+    updateUploadAccess();
+
+}
+
+
+async function loadPlayers(){
+
+    try{
+
+        const data =
+            await api("/api/players");
+
+        players =
+            Array.isArray(data)
+                ? data
+                : [];
+
+    }catch(error){
+
+        console.error(error);
+
+        players = [];
+
+    }
+
+    renderHomePlayers();
+
+    const discover =
+        document.getElementById("discoverView");
+
+    if(
+        discover &&
+        !discover.classList.contains("hidden")
+    ){
+
+        renderPlayers();
+
+    }
+
+}
+
+
+function showHome(){
+
+    setActiveNav("nav-home");
+
+    showView("homeView");
+
+    renderHomePlayers();
+
+}
+
+
+function showDiscover(filterSport=""){
+
+    currentSportFilter =
+        filterSport;
+
+    currentPositionFilter = "";
+
+    setActiveNav("nav-discover");
+
+    showView("discoverView");
+
+    renderPositionFilters();
+
+    renderPlayers();
+
+}
+
+
+function showUpload(){
+
+    setActiveNav("nav-upload");
+
+    showView("uploadView");
+
+    updateUploadAccess();
+
+    updatePositions();
+
+}
+
+
+async function showDashboard(){
+
+    setActiveNav("nav-dashboard");
+
+    showView("dashboardView");
+
+    const content =
+        document.getElementById("dashboardContent");
+
+    if(!currentUser){
+
+        content.innerHTML = `
+
+            <div class="empty">
+
+                <h3>Log in to open your dashboard.</h3>
+
+                <p>
+                    Your ScoutX dashboard contains
+                    your profile, activity and more.
+                </p>
+
+                <button
+                    class="btn primary"
+                    onclick="openAuth()">
+                    Log in
+                </button>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+    if(currentUser.role === "scout"){
+
+        await renderScoutDashboard();
+
+    }else{
+
+        await renderPlayerDashboard();
+
+    }
+
+}
+
+
+function showMessages(){
+
+    showView("messagesView");
+
+    renderMessages();
+
+}
+
+
+async function showNotifications(){
+
+    showView("notificationsView");
+
+    const box =
+        document.getElementById(
+            "notificationsContent"
+        );
+
+    if(!currentUser){
+
+        box.innerHTML = `
+            <div class="empty">
+                Log in to see notifications.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    try{
+
+        const data =
+            await api("/api/notifications");
+
+        if(!data.length){
+
+            box.innerHTML = `
+                <div class="empty">
+                    No notifications yet.
+                </div>
+            `;
+
+            return;
+
+        }
+
+        box.innerHTML =
+            data.map(item => `
+                <div class="panel"
+                     style="margin-bottom:10px">
+
+                    ${escapeHtml(
+                        item.message ||
+                        item.text ||
+                        "Notification"
+                    )}
+
+                </div>
+            `).join("");
+
+    }catch{
+
+        box.innerHTML = `
+            <div class="empty">
+                No notifications yet.
+            </div>
+        `;
+
+    }
+
+}
+
+
+function playerCard(player){
+
+    const sportIcon =
+        sports[player.sport] || "🏅";
+
+    return `
+
+        <article
+            class="player-card"
+            onclick="openPlayer('${escapeHtml(player.id)}')">
+
+            <div class="player-top">
+
+                <div class="avatar">
+                    ${escapeHtml(
+                        initials(player.name)
+                    )}
+                </div>
+
+                <div style="flex:1">
+
+                    <div style="
+                        display:flex;
+                        justify-content:space-between;
+                        gap:10px;
+                        align-items:center">
+
+                        <div class="player-name">
+                            ${escapeHtml(player.name)}
+                        </div>
+
+                        ${
+                            player.demo
+                            ? `
+                                <span class="demo-badge">
+                                    DEMO
+                                </span>
+                            `
+                            : ""
+                        }
+
+                    </div>
+
+                    <div class="player-position">
+                        ${sportIcon}
+                        ${escapeHtml(player.position || player.sport)}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="player-description">
+
+                ${escapeHtml(
+                    player.description ||
+                    "ScoutX player profile."
+                )}
+
+            </div>
+
+
+            <div class="tags">
+
+                ${
+                    player.age
+                    ? `
+                        <span class="tag">
+                            ${escapeHtml(player.age)} years
+                        </span>
+                    `
+                    : ""
+                }
+
+                ${
+                    player.club
+                    ? `
+                        <span class="tag">
+                            ${escapeHtml(player.club)}
+                        </span>
+                    `
+                    : ""
+                }
+
+                ${
+                    player.country
+                    ? `
+                        <span class="tag">
+                            ${escapeHtml(player.country)}
+                        </span>
+                    `
+                    : ""
+                }
+
+                ${
+                    player.height
+                    ? `
+                        <span class="tag">
+                            ${escapeHtml(player.height)}
+                        </span>
+                    `
+                    : ""
+                }
+
+            </div>
+
+
+            <div style="
+                margin-top:17px;
+                color:var(--accent);
+                font-size:13px;
+                font-weight:900">
+
+                View profile →
+
+            </div>
+
+        </article>
+
+    `;
+
+}
+
+
+function getAllPlayers(){
+
+    const map =
+        new Map();
+
+    [...demoPlayers,...players]
+        .forEach(player => {
+
+            if(!map.has(String(player.id))){
+
+                map.set(
+                    String(player.id),
+                    player
+                );
+
+            }
+
+        });
+
+    return Array.from(map.values());
+
+}
+
+
+function renderHomePlayers(){
+
+    const box =
+        document.getElementById(
+            "homePlayers"
+        );
+
+    if(!box)
+        return;
+
+    const list =
+        getAllPlayers().slice(0,6);
+
+    if(!list.length){
+
+        box.innerHTML = `
+            <div class="empty">
+                No players yet.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    box.innerHTML =
+        list.map(playerCard).join("");
+
+}
+
+
+function renderPlayers(){
+
+    const box =
+        document.getElementById(
+            "discoverPlayers"
+        );
+
+    if(!box)
+        return;
+
+    const search =
+        (
+            document.getElementById(
+                "playerSearch"
+            )?.value || ""
+        ).toLowerCase();
+
+    let list =
+        getAllPlayers();
+
+    if(currentSportFilter){
+
+        list =
+            list.filter(
+                p =>
+                    p.sport ===
+                    currentSportFilter
+            );
+
+    }
+
+    if(currentPositionFilter){
+
+        list =
+            list.filter(
+                p =>
+                    p.position ===
+                    currentPositionFilter
+            );
+
+    }
+
+    if(search){
+
+        list =
+            list.filter(player => {
+
+                const haystack = [
+
+                    player.name,
+                    player.sport,
+                    player.position,
+                    player.club,
+                    player.country,
+                    player.city,
+                    player.description
+
+                ]
+                .filter(Boolean)
+                .join(" ")
+                .toLowerCase();
+
+                return haystack.includes(search);
+
+            });
+
+    }
+
+    if(!list.length){
+
+        box.innerHTML = `
+            <div class="empty">
+                No players found.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    box.innerHTML =
+        list.map(playerCard).join("");
+
+}
+
+
+function filterPlayers(){
+
+    renderPlayers();
+
+}
+
+
+function setSportFilter(sport){
+
+    currentSportFilter =
+        sport;
+
+    currentPositionFilter = "";
+
+    renderPositionFilters();
+
+    document.querySelectorAll(
+        "#sportFilters .filter"
+    ).forEach(btn => {
+
+        btn.classList.remove("active");
+
+        if(
+            sport &&
+            btn.textContent
+                .toLowerCase()
+                .includes(
+                    sport.toLowerCase()
+                )
+        ){
+
+            btn.classList.add("active");
+
+        }
+
+        if(!sport &&
+           btn.textContent.trim() === "All"){
+
+            btn.classList.add("active");
+
+        }
+
+    });
+
+    renderPlayers();
+
+}
+
+
+function renderPositionFilters(){
+
+    const box =
+        document.getElementById(
+            "positionFilters"
+        );
+
+    if(!box)
+        return;
+
+    if(!currentSportFilter){
+
+        box.innerHTML = "";
+
+        return;
+
+    }
+
+    const list =
+        positions[currentSportFilter] || [];
+
+    box.innerHTML = `
+
+        <button
+            class="filter ${
+                !currentPositionFilter
+                ? "active"
+                : ""
+            }"
+            onclick="setPositionFilter('')">
+            All positions
+        </button>
+
+        ${
+            list.map(position => `
+
+                <button
+                    class="filter ${
+                        currentPositionFilter === position
+                        ? "active"
+                        : ""
+                    }"
+                    onclick="setPositionFilter(
+                        '${escapeHtml(position)}'
+                    )">
+
+                    ${escapeHtml(position)}
+
+                </button>
+
+            `).join("")
+        }
+
+    `;
+
+}
+
+
+function setPositionFilter(position){
+
+    currentPositionFilter =
+        position;
+
+    renderPositionFilters();
+
+    renderPlayers();
+
+}
+
+
+async function openPlayer(playerId){
+
+    let player =
+        getAllPlayers().find(
+            p =>
+                String(p.id) ===
+                String(playerId)
+        );
+
+    if(!player)
+        return;
+
+    if(!player.demo){
+
+        try{
+
+            player =
+                await api(
+                    `/api/players/${playerId}`
+                );
+
+        }catch(error){
+
+            toast(error.message);
+
+            return;
+
+        }
+
+    }
+
+    setActiveNav("");
+
+    showView("profileView");
+
+    renderProfile(player);
+
+    if(!player.demo){
+
+        try{
+
+            await api(
+                `/api/players/${playerId}/view`,
+                {
+                    method:"POST"
+                }
+            );
+
+        }catch{}
+
+    }
+
+}
+
+
+function renderProfile(player){
+
+    const box =
+        document.getElementById(
+            "profileContent"
+        );
+
+    const points =
+        (Number(player.goals) || 0) +
+        (Number(player.assists) || 0);
+
+    const video =
+        player.video_url ||
+        player.video_path;
+
+    box.innerHTML = `
+
+        <div class="profile-shell">
+
+            <div class="profile-cover">
+
+                <button
+                    class="back-btn"
+                    onclick="showDiscover()">
+                    ← Back
+                </button>
+
+            </div>
+
+
+            <div class="profile-main">
+
+                <div class="profile-head">
+
+                    <div class="profile-avatar">
+                        ${escapeHtml(
+                            initials(player.name)
+                        )}
+                    </div>
+
+
+                    <div class="profile-title">
+
+                        <h1>
+                            ${escapeHtml(player.name)}
+                        </h1>
+
+                        <p>
+                            ${sports[player.sport] || "🏅"}
+                            ${escapeHtml(player.sport)}
+                            ·
+                            ${escapeHtml(player.position || "")}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div style="
+                    margin-top:20px;
+                    display:flex;
+                    gap:10px;
+                    flex-wrap:wrap">
+
+                    ${
+                        currentUser &&
+                        currentUser.role === "scout" &&
+                        !player.demo
+                        ? `
+                            <button
+                                class="btn primary"
+                                onclick="saveProspect(${player.id})">
+                                ⭐ Save prospect
+                            </button>
+                        `
+                        : ""
+                    }
+
+                </div>
+
+
+                <div class="profile-grid">
+
+                    <div>
+
+                        <div class="panel">
+
+                            <h3>
+                                About player
+                            </h3>
+
+                            <p style="
+                                color:var(--muted);
+                                line-height:1.7">
+
+                                ${escapeHtml(
+                                    player.description ||
+                                    "No description yet."
+                                )}
+
+                            </p>
+
+                        </div>
+
+
+                        <div
+                            class="panel"
+                            style="margin-top:15px">
+
+                            <h3>
+                                Performance
+                            </h3>
+
+                            <div class="stat-grid">
+
+                                <div class="stat">
+                                    <strong>
+                                        ${player.games || 0}
+                                    </strong>
+                                    <span>Games</span>
+                                </div>
+
+                                <div class="stat">
+                                    <strong>
+                                        ${player.goals || 0}
+                                    </strong>
+                                    <span>Goals</span>
+                                </div>
+
+                                <div class="stat">
+                                    <strong>
+                                        ${player.assists || 0}
+                                    </strong>
+                                    <span>Assists</span>
+                                </div>
+
+                                <div class="stat">
+                                    <strong>
+                                        ${points}
+                                    </strong>
+                                    <span>G + A</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        ${
+                            video
+                            ? `
+
+                                <div
+                                    class="panel"
+                                    style="margin-top:15px">
+
+                                    <h3>
+                                        Highlight video
+                                    </h3>
+
+                                    <video
+                                        controls
+                                        preload="metadata"
+                                        src="${escapeHtml(video)}">
+                                    </video>
+
+                                </div>
+
+                            `
+                            : ""
+                        }
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="panel">
+
+                            <h3>
+                                Player information
+                            </h3>
+
+                            <div class="tags">
+
+                                <span class="tag">
+                                    Sport:
+                                    ${escapeHtml(player.sport)}
+                                </span>
+
+                                <span class="tag">
+                                    Position:
+                                    ${escapeHtml(player.position || "-")}
+                                </span>
+
+                                <span class="tag">
+                                    Age:
+                                    ${escapeHtml(player.age || "-")}
+                                </span>
+
+                                <span class="tag">
+                                    Height:
+                                    ${escapeHtml(player.height || "-")}
+                                </span>
+
+                                <span class="tag">
+                                    Country:
+                                    ${escapeHtml(player.country || "-")}
+                                </span>
+
+                                <span class="tag">
+                                    City:
+                                    ${escapeHtml(player.city || "-")}
+                                </span>
+
+                                <span class="tag">
+                                    Club:
+                                    ${escapeHtml(player.club || "-")}
+                                </span>
+
+                                <span class="tag">
+                                    Side:
+                                    ${escapeHtml(player.dominant_side || "-")}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="panel"
+                            style="margin-top:15px">
+
+                            <div class="eyebrow">
+                                SCOUTX
+                            </div>
+
+                            <h3>
+                                Player profile
+                            </h3>
+
+                            <p style="
+                                color:var(--muted);
+                                line-height:1.6">
+
+                                This profile is part of
+                                the ScoutX talent network.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+function updatePositions(){
+
+    const sport =
+        document.getElementById(
+            "playerSport"
+        )?.value;
+
+    const select =
+        document.getElementById(
+            "playerPosition"
+        );
+
+    if(!select)
+        return;
+
+    select.innerHTML =
+        (positions[sport] || [])
+        .map(position => `
+            <option value="${escapeHtml(position)}">
+                ${escapeHtml(position)}
+            </option>
+        `)
+        .join("");
+
+}
+
+
+function updateUploadAccess(){
+
+    const form =
+        document.getElementById(
+            "playerForm"
+        );
+
+    const message =
+        document.getElementById(
+            "uploadLoginMessage"
+        );
+
+    if(!form || !message)
+        return;
+
+    if(
+        !currentUser ||
+        currentUser.role !== "player"
+    ){
+
+        form.classList.add("hidden");
+        message.classList.remove("hidden");
+
+    }else{
+
+        form.classList.remove("hidden");
+        message.classList.add("hidden");
+
+    }
+
+}
+
+
+async function uploadPlayer(event){
+
+    event.preventDefault();
+
+    if(
+        !currentUser ||
+        currentUser.role !== "player"
+    ){
+
+        toast(
+            "You must be logged in as a player."
+        );
+
+        return;
+
+    }
+
+    const video =
+        document.getElementById(
+            "playerVideo"
+        ).files[0];
+
+    if(!video){
+
+        toast("Please select a video.");
+
+        return;
+
+    }
+
+    const form =
+        new FormData();
+
+    form.append(
+        "name",
+        document.getElementById("playerName").value
+    );
+
+    form.append(
+        "sport",
+        document.getElementById("playerSport").value
+    );
+
+    form.append(
+        "position",
+        document.getElementById("playerPosition").value
+    );
+
+    form.append(
+        "description",
+        document.getElementById("playerDescription").value
+    );
+
+    form.append(
+        "age",
+        document.getElementById("playerAge").value
+    );
+
+    form.append(
+        "club",
+        document.getElementById("playerClub").value
+    );
+
+    form.append(
+        "height",
+        document.getElementById("playerHeight").value
+    );
+
+    form.append(
+        "country",
+        document.getElementById("playerCountry").value
+    );
+
+    form.append(
+        "city",
+        document.getElementById("playerCity").value
+    );
+
+    form.append(
+        "dominant_side",
+        document.getElementById("playerDominantSide").value
+    );
+
+    form.append(
+        "jersey_number",
+        document.getElementById("playerJersey").value
+    );
+
+    form.append(
+        "level",
+        document.getElementById("playerLevel").value
+    );
+
+    form.append(
+        "experience",
+        document.getElementById("playerExperience").value
+    );
+
+    form.append(
+        "games",
+        document.getElementById("playerGames").value || 0
+    );
+
+    form.append(
+        "goals",
+        document.getElementById("playerGoals").value || 0
+    );
+
+    form.append(
+        "assists",
+        document.getElementById("playerAssists").value || 0
+    );
+
+    form.append(
+        "video",
+        video
+    );
+
+
+    try{
+
+        toast("Uploading profile...");
+
+        const result =
+            await api(
+                "/api/players",
+                {
+                    method:"POST",
+                    body:form
+                }
+            );
+
+        toast(
+            "Player profile published!"
+        );
+
+        await loadPlayers();
+
+        if(result.id){
+
+            setTimeout(() => {
+
+                openPlayer(result.id);
+
+            },500);
+
+        }
+
+    }catch(error){
+
+        console.error(error);
+
+        toast(error.message);
+
+    }
+
+}
+
+
+function openAuth(mode="login"){
+
+    document
+        .getElementById("authModal")
+        .classList.remove("hidden");
+
+    setAuthMode(mode);
+
+}
+
+
+function closeAuth(){
+
+    document
+        .getElementById("authModal")
+        .classList.add("hidden");
+
+}
+
+
+function setAuthMode(mode){
+
+    authMode = mode;
+
+    const loginTab =
+        document.getElementById(
+            "loginTab"
+        );
+
+    const registerTab =
+        document.getElementById(
+            "registerTab"
+        );
+
+    const registerFields =
+        document.getElementById(
+            "registerFields"
+        );
+
+    const title =
+        document.getElementById(
+            "authTitle"
+        );
+
+    const submit =
+        document.getElementById(
+            "authSubmit"
+        );
+
+    if(mode === "register"){
+
+        loginTab.classList.remove("active");
+        registerTab.classList.add("active");
+
+        registerFields.classList.remove(
+            "hidden"
+        );
+
+        title.textContent =
+            "Create your ScoutX account";
+
+        submit.textContent =
+            "Create account";
+
+    }else{
+
+        loginTab.classList.add("active");
+        registerTab.classList.remove("active");
+
+        registerFields.classList.add(
+            "hidden"
+        );
+
+        title.textContent =
+            "Welcome back";
+
+        submit.textContent =
+            "Log in";
+
+    }
+
+}
+
+
+function toggleAuthMode(){
+
+    setAuthMode(
+        authMode === "login"
+            ? "register"
+            : "login"
+    );
+
+}
+
+
+function selectRole(role){
+
+    selectedRole = role;
+
+    document
+        .getElementById("rolePlayer")
+        .classList.toggle(
+            "active",
+            role === "player"
+        );
+
+    document
+        .getElementById("roleScout")
+        .classList.toggle(
+            "active",
+            role === "scout"
+        );
+
+}
+
+
+async function submitAuth(){
+
+    const email =
+        document.getElementById(
+            "authEmail"
+        ).value.trim();
+
+    const password =
+        document.getElementById(
+            "authPassword"
+        ).value;
+
+    if(!email || !password){
+
+        toast(
+            "Enter your email and password."
+        );
+
+        return;
+
+    }
+
+    try{
+
+        if(authMode === "register"){
+
+            const name =
+                document.getElementById(
+                    "authName"
+                ).value.trim();
+
+            if(!name){
+
+                toast(
+                    "Enter your name."
+                );
+
+                return;
+
+            }
+
+            await api(
+                "/api/register",
+                {
+                    method:"POST",
+                    headers:{
+                        "Content-Type":
+                            "application/json"
+                    },
+                    body:JSON.stringify({
+                        name,
+                        email,
+                        password,
+                        role:selectedRole
+                    })
+                }
+            );
+
+        }else{
+
+            await api(
+                "/api/login",
+                {
+                    method:"POST",
+                    headers:{
+                        "Content-Type":
+                            "application/json"
+                    },
+                    body:JSON.stringify({
+                        email,
+                        password
+                    })
+                }
+            );
+
+        }
+
+        await loadMe();
+
+        closeAuth();
+
+        toast(
+            authMode === "login"
+                ? "Logged in!"
+                : "Account created!"
+        );
+
+        showDashboard();
+
+    }catch(error){
+
+        toast(error.message);
+
+    }
+
+}
+
+
+async function logout(){
+
+    try{
+
+        await api(
+            "/api/logout",
+            {
+                method:"POST"
+            }
+        );
+
+    }catch{}
+
+    currentUser = null;
+
+    updateAuthButton();
+    updateUploadAccess();
+
+    toast("Logged out.");
+
+    showHome();
+
+}
+
+
+function updateAuthButton(){
+
+    const button =
+        document.getElementById(
+            "authButton"
+        );
+
+    if(!button)
+        return;
+
+    if(currentUser){
+
+        const firstName =
+            String(
+                currentUser.name || ""
+            ).split(" ")[0];
+
+        button.textContent =
+            firstName || "Account";
+
+        button.onclick =
+            showAccountMenu;
+
+    }else{
+
+        button.textContent =
+            "Log in";
+
+        button.onclick =
+            openAuth;
+
+    }
+
+}
+
+
+function showAccountMenu(){
+
+    if(!currentUser)
+        return;
+
+    const go =
+        confirm(
+            "Open your dashboard?"
+        );
+
+    if(go){
+
+        showDashboard();
+
+    }else{
+
+        logout();
+
+    }
+
+}
+
+
+async function saveProspect(playerId){
+
+    if(
+        !currentUser ||
+        currentUser.role !== "scout"
+    ){
+
+        toast(
+            "Only scouts can save prospects."
+        );
+
+        return;
+
+    }
+
+    try{
+
+        await api(
+            `/api/prospects/${playerId}`,
+            {
+                method:"POST",
+                headers:{
+                    "Content-Type":
+                        "application/json"
+                },
+                body:JSON.stringify({
+                    note:""
+                })
+            }
+        );
+
+        toast(
+            "Player saved to prospects."
+        );
+
+    }catch(error){
+
+        toast(error.message);
+
+    }
+
+}
+
+
+async function renderScoutDashboard(){
+
+    const content =
+        document.getElementById(
+            "dashboardContent"
+        );
+
+    let prospects = [];
+
+    try{
+
+        prospects =
+            await api("/api/prospects");
+
+    }catch{}
+
+    let notifications = [];
+
+    try{
+
+        notifications =
+            await api("/api/notifications");
+
+    }catch{}
+
+    content.innerHTML = `
+
+        <div class="section-head">
+
+            <div>
+
+                <div class="eyebrow">
+                    SCOUT DASHBOARD
+                </div>
+
+                <h2>
+                    Welcome,
+                    ${escapeHtml(currentUser.name)}
+                </h2>
+
+                <p>
+                    Discover and track promising players.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-stat">
+
+                <strong>
+                    ${getAllPlayers().length}
+                </strong>
+
+                <span>
+                    Players visible
+                </span>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <strong>
+                    ${prospects.length}
+                </strong>
+
+                <span>
+                    Saved prospects
+                </span>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <strong>
+                    ${notifications.length}
+                </strong>
+
+                <span>
+                    Notifications
+                </span>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <strong>
+                    ${currentUser.role}
+                </strong>
+
+                <span>
+                    Account
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-layout">
+
+            <div class="panel">
+
+                <h3>
+                    Your prospects
+                </h3>
+
+                ${
+                    prospects.length
+                    ? prospects.map(p => `
+
+                        <div
+                            class="player-card"
+                            style="margin-bottom:10px"
+                            onclick="openPlayer(${p.player_id})">
+
+                            <div class="player-top">
+
+                                <div class="avatar">
+                                    ${escapeHtml(
+                                        initials(p.name)
+                                    )}
+                                </div>
+
+                                <div>
+
+                                    <div class="player-name">
+                                        ${escapeHtml(p.name)}
+                                    </div>
+
+                                    <div class="player-position">
+                                        ${escapeHtml(p.position || p.sport)}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    `).join("")
+                    : `
+                        <div class="empty">
+                            No prospects yet.
+                        </div>
+                    `
+                }
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>
+                    Quick actions
+                </h3>
+
+                <button
+                    class="btn primary"
+                    style="width:100%;margin-bottom:10px"
+                    onclick="showDiscover()">
+                    Discover players
+                </button>
+
+                <button
+                    class="btn"
+                    style="width:100%"
+                    onclick="showMessages()">
+                    Open messages
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+async function renderPlayerDashboard(){
+
+    const content =
+        document.getElementById(
+            "dashboardContent"
+        );
+
+    let profile = null;
+
+    try{
+
+        profile =
+            await api("/api/my-player");
+
+    }catch{
+
+        try{
+
+            profile =
+                await api("/api/me/player");
+
+        }catch{}
+
+    }
+
+    if(!profile){
+
+        content.innerHTML = `
+
+            <div class="empty">
+
+                <div class="eyebrow">
+                    PLAYER DASHBOARD
+                </div>
+
+                <h2>
+                    Your ScoutX profile isn't ready yet.
+                </h2>
+
+                <p>
+                    Create your player profile
+                    and upload your highlight video.
+                </p>
+
+                <button
+                    class="btn primary"
+                    onclick="showUpload()">
+                    Create player profile →
+                </button>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+    content.innerHTML = `
+
+        <div class="section-head">
+
+            <div>
+
+                <div class="eyebrow">
+                    PLAYER DASHBOARD
+                </div>
+
+                <h2>
+                    Welcome,
+                    ${escapeHtml(currentUser.name)}
+                </h2>
+
+                <p>
+                    Manage your ScoutX player profile.
+                </p>
+
+            </div>
+
+            <button
+                class="btn primary"
+                onclick="openPlayer(${profile.id})">
+                View profile →
+            </button>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-stat">
+
+                <strong>
+                    ${profile.games || 0}
+                </strong>
+
+                <span>
+                    Games
+                </span>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <strong>
+                    ${profile.goals || 0}
+                </strong>
+
+                <span>
+                    Goals
+                </span>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <strong>
+                    ${profile.assists || 0}
+                </strong>
+
+                <span>
+                    Assists
+                </span>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <strong>
+                    ${profile.views || 0}
+                </strong>
+
+                <span>
+                    Profile views
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="panel"
+            style="margin-top:20px">
+
+            <h3>
+                Your profile
+            </h3>
+
+            <p style="color:var(--muted)">
+                ${escapeHtml(profile.name)}
+                ·
+                ${escapeHtml(profile.sport)}
+                ·
+                ${escapeHtml(profile.position || "")}
+            </p>
+
+            <button
+                class="btn"
+                onclick="openPlayer(${profile.id})">
+                Open profile
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+async function renderMessages(){
+
+    const box =
+        document.getElementById(
+            "messagesContent"
+        );
+
+    if(!currentUser){
+
+        box.innerHTML = `
+            <div class="empty">
+                Log in to use messages.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    try{
+
+        const data =
+            await api("/api/messages");
+
+        if(!data.length){
+
+            box.innerHTML = `
+
+                <div class="empty">
+
+                    <h3>
+                        No messages yet.
+                    </h3>
+
+                    <p>
+                        Messaging between players,
+                        scouts and clubs will appear here.
+                    </p>
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+        box.innerHTML =
+            data.map(message => `
+
+                <div
+                    class="panel"
+                    style="margin-bottom:10px">
+
+                    <strong>
+                        ${escapeHtml(
+                            message.sender_name ||
+                            "ScoutX user"
+                        )}
+                    </strong>
+
+                    <p style="color:var(--muted)">
+                        ${escapeHtml(
+                            message.text || ""
+                        )}
+                    </p>
+
+                </div>
+
+            `).join("");
+
+    }catch{
+
+        box.innerHTML = `
+
+            <div class="empty">
+
+                Messages are ready in the backend.
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+async function init(){
+
+    updatePositions();
+
+    await loadMe();
+
+    await loadPlayers();
+
+    showHome();
+
+}
+
+
+init();
+
+</script>
+
+</body>
+</html>
